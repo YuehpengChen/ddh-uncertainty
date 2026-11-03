@@ -6,7 +6,7 @@ The supplied fixtures and example outputs are **synthetic**. They contain artifi
 
 ## Run the supplied example
 
-From `repository_review/`, using Python 3.10+ with NumPy 1.26–2.x:
+From `research/`, using Python 3.10+ with NumPy 1.26–2.x:
 
 ```sh
 python3 -B code/eval_saved_predictions.py \
@@ -111,8 +111,36 @@ Coverage first averages raters within each image, then images:
 
 $$\widehat C_a=\frac{100}{N}\sum_i\frac{1}{R_i}\sum_r1[\theta_{ira}\in I_{ia}]\quad(\%).$$
 
-The coefficient is fitted using calibration records only. Assessment changes cannot alter it. Bootstrap resampling retains each image with all its raters and uses the same draws across methods. CIs condition on fixed coefficients and exclude coefficient-estimation uncertainty. Endpoints are not clipped to 0–180 degrees; midpoint-relative scaling does not change point predictions.
+In `eval_saved_predictions.py`, the coefficient is fitted using calibration records only. Assessment changes cannot alter it. Bootstrap resampling retains each image with all its raters and uses the same draws across methods. Its coverage/width CIs condition on fixed coefficients and exclude coefficient-estimation uncertainty. The separate paired interval-score program below additionally refits coefficients within each replicate. Endpoints are not clipped to 0–180 degrees; midpoint-relative scaling does not change point predictions.
 
 ## Verification scope
 
 The Python and Node suites test known geometry, translation cancellation, Jacobians, finite-mixture covariance, invalid inputs, weighted coverage and rescaling; Python also tests the JSON/NPZ adapter agreement and calibration-only fitting. These tests verify arithmetic and execution. They do not establish reproduction of the original numerical study, historical training settings, calibration on new patients, or clinical utility.
+
+## Paired interval-score bootstrap for the current manuscript
+
+[paired_interval_score_bootstrap.py](paired_interval_score_bootstrap.py) implements the fixed and refitted coefficient comparisons in main Figure 5 and Section IV-C. It reads saved interval endpoints and individual-rater angles; it does not load a model or image. The archived utility and its outputs above remain unchanged.
+
+```text
+calibration-image draw -> refit each condition/angle scale
+assessment-image draw -> rater-average score -> paired difference
+```
+
+From `research/`:
+
+```sh
+python3 -B code/paired_interval_score_bootstrap.py \
+  --input code/fixtures/synthetic_saved_intervals.json \
+  --output-dir /path/to/new_paired_output \
+  --replicates 2000 --seed 20261030
+python3 -B -m unittest discover -s code/tests -p 'test_*.py' -v
+node --test code/tests/test_geometry.mjs
+```
+
+The JSON or non-pickled NPZ input has `schema_version: 1`, ordered `methods[M]`, `angles: [alpha,beta]`, `endpoints_deg[M,N,2,2]` (method, image, lower/upper, angle), `rater_angles_deg[N,Rmax,2]`, `rater_valid[N,Rmax]`, and nonempty, unique, disjoint `calibration_indices` and `assessment_indices` covering the image rows. Invalid-rater padding is ignored; all valid angles and interval endpoints must be finite. Inputs contain raw saved endpoints before rescaling. Preserve method and row ordering to reproduce the recorded RNG sequence.
+
+The default contrasts are full versus diagonal, full versus block, block versus diagonal, and heatmap Gaussian versus token mixture. Additional comparisons may be requested with repeated `--contrast first:second` arguments. Each condition retains its own raw interval midpoint. Calibration uses the left inverse of the image-balanced empirical CDF, with integer weights proportional to 1/R per rater and no finite-sample rank correction. Assessment first averages interval score over the raters of an image, then over images. The central 90% interval score is width plus 20 times the distance outside the interval, in degrees.
+
+One RNG stream first generates all calibration draws, then all assessment draws. All methods and both angles share these image draws. Fixed-coefficient CIs retain scales fitted once on the original calibration images. Refitted-coefficient CIs fit new scales to each resampled calibration set before scoring the corresponding assessment draw. Neither procedure resamples raters separately. The observed point estimate remains the original fitted-scale estimate; the mean across refitted replicates is a separately labeled diagnostic. Percentile 95% CIs are exploratory and unadjusted for multiplicity.
+
+Outputs contain aggregate comparison and condition summaries, an input digest and protocol metadata; they omit image identities, raw endpoints, rater arrays and resampling-index arrays. Published study aggregates and original-analysis provenance are in [results/submission_20261104](../results/submission_20261104/README.md). The synthetic fixture demonstrates execution and does not reproduce the clinical study. The [dated verification record](verification_submission_20261104.json) reports 51 passing tests and the separate authorized saved-endpoint comparison; no private input arrays are distributed.

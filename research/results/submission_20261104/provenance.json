@@ -1,0 +1,63 @@
+{
+  "analysis_date": "2026-10-31",
+  "manuscript_alignment_date": "2026-11-04",
+  "manuscript": {
+    "title": "Propagating Landmark Covariance to Graf Angle Uncertainty in Infant Hip Ultrasound",
+    "clean_docx_sha256": "471bf4c4821b9220817bfd6c81b0f0974f4941728b4dfffc1161bb9bbdc9f60d",
+    "main_pdf_sha256": "84cb36f7e8aa6fc55312f34f7501564e6436c8b43d81e3cc6b239bdefd5f802f"
+  },
+  "export_scope": "Aggregate tables from the October 31 analysis, aligned with Figure 5 and Section IV-C of the November 4 manuscript.",
+  "published_csv_sha256": {
+    "paired_interval_score_comparison.csv": "3c27e1cf1eb1c5e381bb30e6bef98ece77704dbdedaaf65ddee345520ce9e466",
+    "condition_summary.csv": "6716b66bccdc9adec5e48b26ae4417df77bdba7660eb6f8104d14d88ec848c84"
+  },
+  "original_run": {
+    "numpy_version": "2.3.5",
+    "analysis_script_sha256": "c6dc1a16057533d8684a5fe3e1943bdb374c72dce6a8926641692f19f7b3fc8e",
+    "independent_check_script_sha256": "8f3f990dac2905386d13621436a0671206fab7c97e22132125665489751c90f2",
+    "original_protocol_sha256": "194e53415942ee6ee435eaf5f9f7a7e13eb890a1786ac863e1bc9327419ff772",
+    "independent_check_record_sha256": "1a2577f133b2139b08132f29e44af3775e9738a057d5e761cd5f0f298a21693d",
+    "archived_hash_manifest_sha256": "c7b723813c86f3ed7329e13dabcb459144ec19ed591e95cf63beaecf103a7207",
+    "rng": "NumPy default_rng; draw all calibration indices, then all assessment indices.",
+    "seed": 20261030,
+    "replicates": 2000,
+    "calibration_images": 100,
+    "assessment_images": 142,
+    "nominal_coverage": 0.9,
+    "methods": [
+      "token_full_Gaussian",
+      "token_block_Gaussian",
+      "token_diagonal_Gaussian",
+      "token_native_mixture",
+      "heatmap_native_Gaussian"
+    ],
+    "angles": [
+      "alpha",
+      "beta"
+    ],
+    "calibration_draws_sha256": "ecb71e589715abefa1edfabc43d39a3f6318cc962de4a522fa5fad8c58af916d",
+    "assessment_draws_sha256": "19d6f028683ee4258f223a7d1ddace1ea98629cf3b7504706af748830fccb26f",
+    "draw_digest_encoding": "SHA-256 of the original contiguous index-array bytes, in C order."
+  },
+  "interval_scores": {
+    "units": "degrees",
+    "definition": "Score = width + 20 * [max(lower - y, 0) + max(y - upper, 0)] for central 90% intervals; y is an individual rater angle.",
+    "contrast": "First condition minus second condition. A negative score difference favors the first condition.",
+    "point_estimate": "Mean paired difference on the original 142 assessment images with scales fitted on the original 100 calibration images.",
+    "weighted_fitting": "For each condition and angle, calculate |y - midpoint| / raw half-width for each rater. Assign integer weight 10/R for R raters in the sampled image. Select the weighted empirical 90th percentile at rank ceil(0.9 * sum of weights).",
+    "interval_scaling": "Keep each condition’s raw interval midpoint; multiply its raw half-width by its fitted scale.",
+    "assessment_weighting": "Average scores across all available raters within each image and then across sampled images. Keep raters together when sampling images.",
+    "fixed_ci95": "Fit scales once on the original calibration images. Use 2.5th and 97.5th percentiles of paired differences across 2,000 assessment-image bootstrap samples.",
+    "refit_ci95": "Independently resample 100 calibration images and 142 assessment images with replacement. Refit each condition and angle in every replicate. Use the same sampled indices across conditions and angles. Take the 2.5th and 97.5th percentiles of paired differences.",
+    "multiplicity": "Exploratory 95% intervals, unadjusted for multiple comparisons.",
+    "limitations": "Both procedures condition on the internal data split, saved interval endpoints and fitted models. Images are the resampling unit. The intervals do not account for patient clustering, rater selection, model fitting or sampling variability in the saved endpoints."
+  },
+  "historical_validation": {
+    "fixed_coefficient_max_absolute_error_vs_prior_results": 3.552713678800501e-14,
+    "independent_check_status": "PASS",
+    "replicates_independently_checked": 2000,
+    "maximum_scale_absolute_error": 1.887379141862766e-15,
+    "maximum_interval_score_absolute_error_deg": 8.881784197001252e-14,
+    "maximum_refitted_ci_absolute_error_deg": 2.450817326860033e-14
+  }
+}

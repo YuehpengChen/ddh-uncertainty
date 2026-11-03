@@ -13,3 +13,11 @@
 
 - The separate spatial heatmap comparator has recorded run arguments, selection/refit logs and a completion/evaluation checkpoint digest. Its batch size 12 is explicitly recorded and is distinct from the inferred historical Token batches. See [heatmap provenance](../heatmap/provenance.json). The checkpoint digest is reported from those records; this export did not retrieve or rehash the remote binary.
 
+
+## November 4 submission alignment
+
+The current main manuscript is identified by [its dated record](../submission_20261104.json). Figure 5 and Section IV-C report paired interval-score CIs with calibration coefficients re-estimated during each replicate, alongside the original fixed-coefficient comparisons. The [dated results](../results/submission_20261104/README.md) preserve both; no original aggregate result was overwritten. Coverage CIs remain conditional on fixed coefficients.
+
+The author clarification recorded on November 1 reports 1,962 fitting and 218 checkpoint-selection images within the 2,180-image training partition for both Token stages, excluding the 242 evaluation images. It reports minimum quantized reconstruction error and alpha/beta MAE as the Stage 1 and Stage 2 selection criteria. This is an author-confirmed protocol, not an independently recovered run/split/source binding. Retained source uses a Stage 1 coverage gate and a weighted Stage 2 error score; these differences remain recorded in the dated version record. The historical batch-size, label-smoothing and Smooth-L1 confirmation flags are retained.
+
+Stage 1 checkpoint configuration and retained source support a pretrained timm Swin-Tiny backbone updated during Stage 1. The precise pretrained tag and initial-weight hash were not recorded. Historical files retain their source numbering and source-document hashes rather than being relabeled as a new execution.

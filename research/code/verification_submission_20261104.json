@@ -1,0 +1,97 @@
+{
+  "verification_date": "2026-11-04",
+  "status": "PASS",
+  "repository_base_commit": "9ad724feef9d847d1fa33408c3d4129d94d5ff2f",
+  "scope": "Portable saved-endpoint interval-score analysis and unchanged legacy utilities; no training or neural inference.",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "node": "v24.22.1"
+  },
+  "tests": {
+    "working_directory": "research",
+    "commands": [
+      "python3 -B -m unittest discover -s code/tests -p 'test_*.py' -v",
+      "node --test code/tests/test_geometry.mjs"
+    ],
+    "python_passed": 35,
+    "node_passed": 16,
+    "original_tests_passed": 33,
+    "new_paired_bootstrap_tests_passed": 18,
+    "total_passed": 51,
+    "failures": 0,
+    "coverage": [
+      "independent literal repeated-rater bootstrap versus every replicate and fitted scale",
+      "image-balanced empirical quantile, exact rank boundaries and integer overflow handling",
+      "shared paired draws and zero contrast for identical methods",
+      "original RNG ordering, deterministic repeatability and named contrast invariance",
+      "JSON/NPZ parity, validation, aggregate-only output and overwrite/input-mutation protection",
+      "unchanged legacy geometry, covariance, calibration and adapter tests"
+    ]
+  },
+  "synthetic_cli": {
+    "status": "PASS",
+    "replicates": 2000,
+    "seed": 20261030,
+    "fixture": "fixtures/synthetic_saved_intervals.json",
+    "clinical_reproduction_claimed": false
+  },
+  "authorized_saved_endpoint_reproduction": {
+    "status": "PASS",
+    "input_arrays_distributed": false,
+    "calibration_images": 100,
+    "assessment_images": 142,
+    "methods": 5,
+    "angles": 2,
+    "replicates": 2000,
+    "seed": 20261030,
+    "paired_rows_compared": 8,
+    "paired_numeric_columns": [
+      "point_difference_deg",
+      "fixed_ci95_low",
+      "fixed_ci95_high",
+      "refit_ci95_low",
+      "refit_ci95_high",
+      "refit_bootstrap_mean_difference_deg"
+    ],
+    "condition_rows_compared": 10,
+    "condition_numeric_columns": [
+      "scale",
+      "bootstrap_scale_ci95_low",
+      "bootstrap_scale_ci95_high",
+      "point_interval_score_deg",
+      "fixed_ci95_low",
+      "fixed_ci95_high",
+      "refit_ci95_low",
+      "refit_ci95_high"
+    ],
+    "paired_max_absolute_error_deg": 0.0,
+    "condition_max_absolute_error_deg": 0.0,
+    "comparison_tolerance_deg": 1e-12,
+    "all_non_numeric_fields_match": true,
+    "reference": "../results/submission_20261104/provenance.json",
+    "meaning": "The portable program reproduces published aggregates from the original October 31 saved-endpoint analysis. This does not independently reproduce historical model training, establish patient-level validity or validate clinical deployment."
+  },
+  "legacy_preservation": {
+    "original_manifest_files_unchanged": 77,
+    "original_manifest_files_with_scoped_documentation_additions": 6,
+    "fixed_aggregate_results_sha256": "b7d224b388dc07b5203afe8c55f0cb78e998cb7a6350a27ee59e454caee5f1d8",
+    "archived_table_S17_sha256": "d1983e75c3f42229439a23a8c7dfcae5ff01650519e229f4f02d7bfc20997f09",
+    "legacy_python_utility_sha256": "daf038532cab58948d28078cc117dc797a24915a3bf393afb9cb3e72165c9b21",
+    "original_test_code_fixtures_outputs_and_verification_unchanged": true,
+    "historical_configuration_flags_retained": true,
+    "browser_application_model_release_and_workflows_changed": false
+  },
+  "artifact_sha256": {
+    "paired_interval_score_bootstrap.py": "9904acb973c88614c3eca5b2963a6d20de5dd60b63ccdafc47f8edf20068434f",
+    "tests/test_paired_interval_score_bootstrap.py": "3c2aa53537eca55c5c6babd19c242b3340e47df78c830df063bdc7e9de715bfe",
+    "fixtures/synthetic_saved_intervals.json": "6b79b404923f52897932d1e1dd28d4f69fb82319f35764a2b260855d84289766",
+    "../results/submission_20261104/paired_interval_score_comparison.csv": "3c27e1cf1eb1c5e381bb30e6bef98ece77704dbdedaaf65ddee345520ce9e466",
+    "../results/submission_20261104/condition_summary.csv": "6716b66bccdc9adec5e48b26ae4417df77bdba7660eb6f8104d14d88ec848c84"
+  },
+  "limitations": [
+    "Private saved endpoints and rater annotations are required to repeat study-level aggregate reproduction; public synthetic fixtures demonstrate execution only.",
+    "No private images, patient identifiers, image names, split lists, per-image arrays or bootstrap index arrays are published.",
+    "Historical training/source-binding uncertainties remain documented separately from author-reported settings."
+  ]
+}

@@ -121,3 +121,38 @@ heatmap_comparator:
   provenance: "heatmap/provenance.json"
   status: "separately recorded training run; not a relabeling of the historical fresh-decoder comparator"
 
+
+submission_alignment_20261104:
+  record: "submission_20261104.json"
+  author_reported_protocol:
+    fitting_images: 1962
+    checkpoint_selection_images: 218
+    training_partition_images: 2180
+    evaluation_images_excluded_from_selection: 242
+    applies_to: ["Token Stage 1", "Token Stage 2"]
+    stage1_selection: "minimum quantized reconstruction error"
+    stage2_selection: "minimum alpha/beta mean absolute angle error"
+    status: "author_confirmed_not_independently_bound_to_retained_checkpoints"
+    source: "author clarification recorded 2026-11-01; current manuscript Section III-A"
+  retained_source_difference:
+    stage1: "quantized mean-coordinate pixel error with an epoch-dependent coverage gate"
+    stage2: "5*va_err_345 + va_err_12p + 3*va_alpha_angle + va_beta_angle"
+    status: "contemporaneous run/split/source binding not recovered; retain both evidence records"
+  pretrained_backbone:
+    library: "timm"
+    architecture: "swin_tiny_patch4_window7_224"
+    pretrained: true
+    updated_during_stage1: true
+    status: "checkpoint_cfg_and_retained_source_supported"
+    exact_pretrained_tag_and_initial_weight_hash: "not recorded"
+  paired_interval_score_bootstrap:
+    implementation: "code/paired_interval_score_bootstrap.py"
+    results: "results/submission_20261104/README.md"
+    calibration_images: 100
+    assessment_images: 142
+    replicates: 2000
+    seed: 20261030
+    fixed_results_preserved: true
+    refit: "independent image resampling in both partitions; shared draws across conditions/angles"
+    coverage_confidence_intervals: "retain fixed coefficients"
+  historical_confirmation_flags: "retained unchanged; the current manuscript record does not independently verify historical launch settings"

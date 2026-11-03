@@ -104,3 +104,7 @@ and paired-bootstrap analysis from saved predictions. That downstream
 analysis is identified by code/output digests; this minimal export does not
 claim that the two heatmap commands alone recreate every paired table or
 confidence interval.
+
+## Submission-aligned paired-score analysis
+
+The fixed-coefficient results in `aggregate_results.json` remain unchanged. The current main manuscript additionally compares them with CIs that re-estimate calibration coefficients inside each bootstrap replicate. Both sets, including the heatmap Gaussian minus token mixture comparison, are published in [the dated results](../results/submission_20261104/README.md), with [portable analysis code](../code/paired_interval_score_bootstrap.py). Coverage CIs retain their original fixed-coefficient interpretation. See [submission alignment](../docs/submission_alignment_20261104.md) for current manuscript identifiers and the separate evidence status of reported Token training settings.

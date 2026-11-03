@@ -11,7 +11,7 @@
     }
   },
   "counts": {
-    "files_excluding_manifest": 83,
+    "files_excluding_manifest": 93,
     "tables": 17,
     "table_csv_files": 17,
     "table_markdown_files": 17,
@@ -395,13 +395,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 4860,
-      "sha256": "32de6ea11fd8083aa6ffd5d5a8041d4cf39d94dc1fc629735d45b281b8208adf"
+      "bytes": 5765,
+      "sha256": "02ad6eb1624151258ef3f481e8bfeb494fba75f43c007eeb9259bfe6ec945c12"
     },
     {
       "path": "code/README.md",
-      "bytes": 8436,
-      "sha256": "72d256f0e5d34c7dfbee98ffd7a892ec50b5cace92ebbc40f4428ce17bc97f14"
+      "bytes": 11812,
+      "sha256": "f87267da22accb554fabfec36df6a5d68ce9c1db0dd2a3ed400575975c2bf698"
     },
     {
       "path": "code/eval_saved_predictions.py",
@@ -444,6 +444,11 @@
       "sha256": "5469412ce4345eea5a6f235140e63c7c9f05ba02616a667b36a078b20461d4ef"
     },
     {
+      "path": "code/fixtures/synthetic_saved_intervals.json",
+      "bytes": 7795,
+      "sha256": "6b79b404923f52897932d1e1dd28d4f69fb82319f35764a2b260855d84289766"
+    },
+    {
       "path": "code/fixtures/synthetic_uncertainty.npz",
       "bytes": 10357,
       "sha256": "ae85451198d675da65b48c1f29df60acaee1a790bb948865b483ffdcf247feba"
@@ -469,6 +474,11 @@
       "sha256": "961a53c1346c74a4d775ff19d194f16497b7759de7c9ad4cfe6ddd9d3404c0c1"
     },
     {
+      "path": "code/paired_interval_score_bootstrap.py",
+      "bytes": 21801,
+      "sha256": "9904acb973c88614c3eca5b2963a6d20de5dd60b63ccdafc47f8edf20068434f"
+    },
+    {
       "path": "code/provenance.json",
       "bytes": 2722,
       "sha256": "b8771645604576551d13e8ca7b6498b129804d82c99d0037cb96111663807e87"
@@ -489,14 +499,24 @@
       "sha256": "1b7fd9be1cc6ead3b53842bd07046660f5973bbda37bfa0056716be1e875db83"
     },
     {
+      "path": "code/tests/test_paired_interval_score_bootstrap.py",
+      "bytes": 16137,
+      "sha256": "3c2aa53537eca55c5c6babd19c242b3340e47df78c830df063bdc7e9de715bfe"
+    },
+    {
       "path": "code/verification.json",
       "bytes": 1645,
       "sha256": "ffd2948ba56608c424df8e5162fcf687343fdcef902fb6df7eb6cb0c8e9d96ce"
     },
     {
+      "path": "code/verification_submission_20261104.json",
+      "bytes": 4479,
+      "sha256": "a4c06477356d2643a6c60d412ea87af876ff036ea33f9aeaa5cb46a35cc79b0b"
+    },
+    {
       "path": "config.yaml",
-      "bytes": 5058,
-      "sha256": "5aca619f04498bf562dfba250cb7f7c3dfbead7108357557b4eb6467a75226e1"
+      "bytes": 6802,
+      "sha256": "a4f4d8589cbaba08f600d098af4bd6eae99545be9124ffc8c0315086b3566be2"
     },
     {
       "path": "docs/extended_experiments.md",
@@ -505,13 +525,18 @@
     },
     {
       "path": "docs/provenance_notes.md",
-      "bytes": 2989,
-      "sha256": "f16d273eda0527abfb4baca78126c270d58860cd08cc7570a6f43922b19cdddc"
+      "bytes": 4446,
+      "sha256": "009808858a4155964ab20af2279c74b8f9dc8d0d4d192e57b2529e69dbe48800"
     },
     {
       "path": "docs/references.md",
       "bytes": 8697,
       "sha256": "acfcf0c308b24c05febede92fe9d5d12525683d5602bf95fe32138951157595b"
+    },
+    {
+      "path": "docs/submission_alignment_20261104.md",
+      "bytes": 4193,
+      "sha256": "db28c0670dcdf2c8ef41f517a1c87abf766db454d4f58d732ed7badbadd6008c"
     },
     {
       "path": "docs/technical_note.md",
@@ -595,8 +620,8 @@
     },
     {
       "path": "heatmap/README.md",
-      "bytes": 5808,
-      "sha256": "335c772f875e85a673c83d480d1c74de31aea17282a130c061f511bfc27a5b4a"
+      "bytes": 6541,
+      "sha256": "047bb8f7a236027c70c5423c416a782ac074e6a12874cee8f41efda2fd17e478"
     },
     {
       "path": "heatmap/actual_config.json",
@@ -615,8 +640,8 @@
     },
     {
       "path": "heatmap/provenance.json",
-      "bytes": 4727,
-      "sha256": "850a3c3951ab87d1b13fcb2e8f42f9776bb9305eec966ab2e55f6a0b046c5889"
+      "bytes": 5204,
+      "sha256": "6c74825a2988f1a30e9bc1ba04b78f96fdaaedba5a19df9cf839098f3fb2c325"
     },
     {
       "path": "heatmap/requirements.txt",
@@ -632,6 +657,31 @@
       "path": "model_manifest.json",
       "bytes": 2493,
       "sha256": "32054c73b2f4f567e98df3c2a88030880163a6cf3c14eb297d5f915a8f25e5ab"
+    },
+    {
+      "path": "results/submission_20261104/README.md",
+      "bytes": 3347,
+      "sha256": "e2654fa8ef90568a9e81d9ab0b36daf4623f67fa71e2b2918e2b4e1028bb5945"
+    },
+    {
+      "path": "results/submission_20261104/condition_summary.csv",
+      "bytes": 1927,
+      "sha256": "6716b66bccdc9adec5e48b26ae4417df77bdba7660eb6f8104d14d88ec848c84"
+    },
+    {
+      "path": "results/submission_20261104/paired_interval_score_comparison.csv",
+      "bytes": 1701,
+      "sha256": "3c27e1cf1eb1c5e381bb30e6bef98ece77704dbdedaaf65ddee345520ce9e466"
+    },
+    {
+      "path": "results/submission_20261104/provenance.json",
+      "bytes": 4322,
+      "sha256": "471a49398fad3e0837b1e1baaacb662d001032ecaccb79ad923e18ad6bdc5573"
+    },
+    {
+      "path": "submission_20261104.json",
+      "bytes": 4423,
+      "sha256": "4b584d1f23b682123909093a6415a0fca90e33d4d7106f6b2cf390d6580950ec"
     },
     {
       "path": "tables/README.md",
@@ -824,5 +874,20 @@
     "training_history": "heatmap/training_history.csv",
     "private_inputs_and_checkpoints_included": false,
     "historical_token_confirmation_flags_retained": 4
+  },
+  "submission_alignment_20261104": {
+    "record": "submission_20261104.json",
+    "documentation": "docs/submission_alignment_20261104.md",
+    "results": "results/submission_20261104/README.md",
+    "implementation": "code/paired_interval_score_bootstrap.py",
+    "verification": "code/verification_submission_20261104.json",
+    "original_sources_and_inventories_retained": true,
+    "original_fixed_coefficient_results_retained": true,
+    "new_calibration_refitted_paired_interval_score_results": true,
+    "coverage_confidence_intervals_keep_fixed_coefficients": true,
+    "public_fixtures_are_synthetic_only": true,
+    "authorized_saved_endpoint_aggregate_reproduction": "PASS; 8 paired comparisons and 10 condition summaries at absolute tolerance 1e-12 degrees",
+    "no_training_or_neural_inference_run": true,
+    "historical_configuration_confirmation_flags_retained": true
   }
 }

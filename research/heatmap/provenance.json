@@ -77,5 +77,12 @@
     "Clinical image/annotation files, image-name lists, per-image arrays, checkpoints, feature caches and private host paths are excluded.",
     "Exact cached-run replay requires the operator-supplied original encoder artifact and the declared float16 feature cache; neither is included."
   ],
-  "downstream_analysis_code_sha256": "14554727e24ecb177d4bee9a8794534ab8f52952b937ecd3b0619210b707f530"
+  "downstream_analysis_code_sha256": "14554727e24ecb177d4bee9a8794534ab8f52952b937ecd3b0619210b707f530",
+  "submission_alignment_20261104": {
+    "record": "../submission_20261104.json",
+    "paired_interval_score_results": "../results/submission_20261104/provenance.json",
+    "original_configuration_logs_results_and_historical_flags_retained": true,
+    "new_analysis": "fixed and calibration-refitted paired interval-score bootstrap; no training or neural inference",
+    "reported_token_protocol_status": "author_confirmed_not_independently_bound_to_retained_checkpoints"
+  }
 }

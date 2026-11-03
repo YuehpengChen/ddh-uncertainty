@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "alignment_date": "2026-11-04",
+  "title": "Propagating Landmark Covariance to Graf Angle Uncertainty in Infant Hip Ultrasound",
+  "journal_prepared_for": "IEEE Transactions on Medical Imaging",
+  "status": "manuscript version prepared for submission; submission, acceptance and DOI not asserted",
+  "authors": [
+    "Yueh-Peng Chen",
+    "Po-Sen Hsu",
+    "Tzuo-Yau Fan",
+    "Kuo-Cheng Liu",
+    "Hsuan-Kai Kao",
+    "Shih-Lin Wu"
+  ],
+  "corresponding_authors": [
+    "Hsuan-Kai Kao",
+    "Shih-Lin Wu"
+  ],
+  "manuscript_record": {
+    "word_file": "DDH_TMI_Source_IRB_Methods_20261104.docx",
+    "word_sha256": "471bf4c4821b9220817bfd6c81b0f0974f4941728b4dfffc1161bb9bbdc9f60d",
+    "pdf_file": "DDH_TMI_Main_IRB_Methods_20261104.pdf",
+    "pdf_sha256": "84cb36f7e8aa6fc55312f34f7501564e6436c8b43d81e3cc6b239bdefd5f802f",
+    "pages": 10,
+    "figures": 5,
+    "tables": 3,
+    "references": 36,
+    "manuscript_files_included": false
+  },
+  "repository_base_commit": "9ad724feef9d847d1fa33408c3d4129d94d5ff2f",
+  "results": "results/submission_20261104/README.md",
+  "paired_analysis_code": "code/paired_interval_score_bootstrap.py",
+  "author_reported_protocol": {
+    "fitting_images": 1962,
+    "checkpoint_selection_images": 218,
+    "training_partition_images": 2180,
+    "evaluation_images_excluded_from_selection": 242,
+    "applies_to": [
+      "Token Stage 1",
+      "Token Stage 2"
+    ],
+    "stage1_selection": "minimum quantized reconstruction error",
+    "stage2_selection": "minimum alpha/beta mean absolute angle error",
+    "status": "author_confirmed_not_independently_bound_to_retained_checkpoints",
+    "source": "author clarification recorded 2026-11-01 and current manuscript Section III-A",
+    "clarification_record_sha256": "b0ee6f7d3eab44682fe00db11662d88cbb10a5aa1819cd91df53ecc6ab4870e3"
+  },
+  "retained_source_evidence": {
+    "stage1_source": {
+      "file": "train_stage1_uncer_v18_5doc.py",
+      "sha256": "c53c65944e8545f96f2368c76f149a153083ce282825ea1a3490f90876229519",
+      "selection": "quantized mean-coordinate pixel error with an epoch-dependent coverage gate",
+      "lines": "1332-1358"
+    },
+    "stage2_source": {
+      "file": "stage2_uncer_v9.py",
+      "sha256": "de3c8cbc233635858289265f28f3169b298c217c4584d6574da0bffcd29f3001",
+      "selection": "5*va_err_345 + va_err_12p + 3*va_alpha_angle + va_beta_angle",
+      "lines": "1127-1128"
+    },
+    "relationship_to_reported_protocol": "Retained-source criteria differ from the simplified author-reported criteria. A contemporaneous run/split/source binding resolving this difference has not been recovered in this update.",
+    "raw_evidence_record_sha256": "e781b108c1604a0ae6ccb06408fcf8d0b8b8b6b586ad6931843d043c73b6e67b",
+    "private_source_files_and_split_lists_included": false
+  },
+  "pretrained_backbone": {
+    "library": "timm",
+    "architecture": "swin_tiny_patch4_window7_224",
+    "pretrained": true,
+    "updated_during_stage1": true,
+    "status": "checkpoint_cfg_and_retained_source_supported",
+    "evidence": [
+      "Stage 1 checkpoint cfg: guide_pretrained=true",
+      "retained model uses timm.create_model(pretrained=...)",
+      "retained Stage 1 source optimizes model.parameters() through forward/backward/step"
+    ],
+    "exact_pretrained_tag_and_initial_weight_hash": "not recorded; not independently reproduced"
+  },
+  "historical_confirmation_flags": "Preserved in config.yaml and heatmap/provenance.json: Token batch sizes, overridable label-smoothing default, and historical executed-source binding for Smooth-L1 beta.",
+  "confidence_intervals": {
+    "coverage": "fixed fitted calibration coefficients, as in the archived results",
+    "paired_interval_score_fixed": "original coefficients and shared assessment-image draws",
+    "paired_interval_score_refit": "independent calibration and assessment image draws; each condition/angle refits its coefficient in every replicate",
+    "replicates": 2000,
+    "seed": 20261030,
+    "calibration_images": 100,
+    "assessment_images": 142,
+    "exploratory_and_unadjusted_for_multiplicity": true
+  },
+  "preserved": [
+    "all original fixed-coefficient results",
+    "historical source documentation, figures and references",
+    "browser application and model release",
+    "model/checkpoint hashes and training implementations"
+  ],
+  "verification": "code/verification_submission_20261104.json"
+}
