@@ -3,50 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Graf angle reader disagreement · Interactive examples</title>
+  <link rel="icon" href="data:,">
+  <title>Graf angle reader disagreement · Run the study model</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="examples.js"></script>
   <script defer src="viewer.js"></script>
 </head>
 <body>
   <main>
     <header>
       <h1>Graf angle reader disagreement</h1>
-      <p>Explore five model drawings on each of three real infant hip ultrasounds from the public SPJ dataset.</p>
+      <p>Run the study model on an infant hip ultrasound. Compare five landmark drawings and the Graf α angle from each baseline and bony roof.</p>
     </header>
-    <noscript>Enable JavaScript to switch examples and inspect individual drawings.</noscript>
+    <noscript>Enable JavaScript to run the model and inspect its drawings.</noscript>
     <div class="case-picker">
-      <label for="example">Example scan</label>
-      <select id="example"></select>
+      <div class="controls">
+        <label for="example">Scan</label>
+        <select id="example">
+          <option value="" hidden>Select a scan</option>
+          <option value="hip-01" selected>Example 1</option>
+          <option value="hip-02">Example 2</option>
+          <option value="hip-03">Example 3</option>
+          <option value="upload">My image…</option>
+        </select>
+        <input type="file" id="file" accept="image/png,image/jpeg" aria-label="Choose a de-identified hip ultrasound in PNG or JPEG format" hidden>
+        <button type="button" id="run" disabled>Run model</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p class="note">Runs on this device’s CPU. Your image and results stay in this tab. Use Clear or close this tab to discard them.</p>
+      <p id="status" role="status" aria-live="polite"></p>
     </div>
     <div class="workspace">
       <section aria-labelledby="scan-heading">
-        <h2 id="scan-heading">Landmark overlay</h2>
-        <svg id="scan" viewBox="0 0 140 110" role="img" aria-label="Public hip ultrasound with model landmarks"></svg>
-        <p class="legend"><span><i></i> Baseline (P1–P2)</span><span><i class="roof"></i> Bony roof (P4–P3)</span><span><i class="cartilage"></i> Cartilaginous roof (P4–P5)</span></p>
+        <h2 id="scan-heading">Ultrasound scan</h2>
+        <svg id="scan" viewBox="0 0 256 256" role="img" aria-label="Ultrasound image"></svg>
+        <p id="legend" class="legend" hidden><span><i></i> Baseline (P1–P2)</span><span><i class="roof"></i> Bony roof (P4–P3)</span><span><i class="cartilage"></i> Cartilaginous roof (P4–P5)</span></p>
       </section>
-      <section aria-labelledby="drawings-heading">
+      <section id="drawings-panel" aria-labelledby="drawings-heading" hidden>
         <h2 id="drawings-heading">Model drawings</h2>
         <table>
           <thead><tr><th scope="col">Drawing</th><th scope="col">Graf α</th><th scope="col">Weight</th></tr></thead>
           <tbody id="drawings"></tbody>
         </table>
         <div class="modes"><label class="all"><input type="radio" name="drawing" value="all"> All five drawings</label><label class="all"><input type="radio" name="drawing" value="none"> Original scan only</label></div>
-        <p class="note">Select a drawing to trace its angle to the baseline and bony roof.</p>
       </section>
     </div>
-    <section class="angle-panel" aria-labelledby="angle-heading">
+    <section class="angle-panel" id="angle-panel" aria-labelledby="angle-heading" hidden>
       <h2 id="angle-heading">Graf α measurements</h2>
       <svg id="angles" role="group" aria-label="Five model angles and the study-calibrated interval on a common scale"></svg>
       <p id="summary" aria-live="polite"></p>
     </section>
     <footer>
       <details>
-        <summary>About these examples</summary>
-        <p>The three original scans were released by the NHBS-Net authors (<a href="https://doi.org/10.1109/TMI.2021.3087857">Liu et al.</a>) in the <a href="https://github.com/hidden-ops/NHBS-Net_SPJ_dataset/tree/de5fb68c9094c668205fde3ce1225d337c3e3200">SPJ dataset</a> under the <a href="cases/LICENSE-SPJ.txt">Apache 2.0 license</a>. The source files, in order, are standard_0.png, standard_2.png, and standard_3.png. The source provides scan-plane quality labels; independent reader angles are unavailable for these examples.</p>
-        <p>The study model ran on each scan once in advance. The scans were resized proportionally and padded for inference, and the overlays are shown in the original image coordinates. Each drawing contains all five landmarks. Graf α is the angle between P1→P2 and P4→P3. Drawing weights describe the model’s five alternatives. The interval uses the study calibration and a separate center (the dot on the interval line). Its coverage on these three public scans has not been measured.</p>
+        <summary>About the model and images</summary>
+        <p>The model accepts a cropped hip ultrasound in the same orientation as the examples. The study model runs in your browser using WebAssembly and predicts five sets of landmarks and their weights. Graf α is the angle between P1→P2 and P4→P3. The dot on the interval line marks its separately estimated center. The interval uses the study calibration; coverage on images from other settings has not been established.</p>
+        <p>Examples 1–3 are the original public infant hip ultrasounds standard_0.png, standard_2.png, and standard_3.png, released by the NHBS-Net authors (<a href="https://doi.org/10.1109/TMI.2021.3087857">Liu et al.</a>) in the <a href="https://github.com/hidden-ops/NHBS-Net_SPJ_dataset/tree/de5fb68c9094c668205fde3ce1225d337c3e3200">SPJ dataset</a> under the <a href="cases/LICENSE-SPJ.txt">Apache 2.0 license</a>. Independent reader angles are unavailable for these examples.</p>
       </details>
-      <a href="https://github.com/YuehpengChen/ddh-uncertainty/tree/fa18ba48756d2c7d62def4ccd6b4aba0cdb247e2/research/multireader-graf">Study code and reproduction instructions</a>
+      <a href="https://github.com/YuehpengChen/ddh-uncertainty/tree/fa18ba48756d2c7d62def4ccd6b4aba0cdb247e2/research/multireader-graf">Study training code</a> · <a href="https://github.com/YuehpengChen/ddh-uncertainty/tree/main/research/multireader-graf/demo/model">Download inference weights</a>
     </footer>
   </main>
 </body>

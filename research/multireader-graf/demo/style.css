@@ -41,3 +41,12 @@ details p { margin: 8px 0; max-width: 85ch; }
 a { color: #17456b; text-underline-offset: 2px; }
 :focus-visible { outline: 2px solid #245782; outline-offset: 2px; }
 @media(max-width: 650px) { main { padding: 20px 15px 28px; } .workspace { grid-template-columns: 1fr; gap: 18px; } .case-picker { margin: 14px 0; gap: 8px; } #scan { width: min(100%, 350px); } }
+[hidden] { display: none !important; }
+.case-picker { display: block; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.controls button { font: inherit; padding: 4px 12px; color: #171717; cursor: pointer; }
+.controls button:disabled { opacity: .55; cursor: default; }
+#file { max-width: 100%; font: inherit; font-size: .9rem; }
+#status { font-size: .94rem; margin-top: 4px; min-height: 1.4em; }
+#scan { max-height: 480px; }
+#scan:empty { display: none; }
