@@ -10,7 +10,7 @@ header p { max-width: 75ch; margin-top: 8px; color: #454545; }
 .case-picker label { font-weight: 700; }
 select { font: inherit; padding: 4px 24px 4px 8px; max-width: 100%; color: inherit; background: white; border: 1px solid #777; border-radius: 2px; }
 .workspace { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(230px,.85fr); gap: 34px; }
-#scan { display: block; width: 100%; max-height: 358px; aspect-ratio: 140/110; background: #171717; }
+#scan { display: block; width: min(100%, 390px); aspect-ratio: 1; background: #171717; }
 .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: .8rem; color: #444; margin-top: 7px; }
 .legend span { white-space: nowrap; }
 .legend i { display: inline-block; vertical-align: middle; width: 17px; border-top: 2px solid #222; }
@@ -25,6 +25,7 @@ tbody tr.selected { background: #ececec; }
 tbody tr:hover { background: #f3f3f3; }
 td label, .all { cursor: pointer; }
 input[type=radio] { accent-color: #171717; margin: 0 5px 0 0; vertical-align: -1px; }
+.modes { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .all { display: inline-block; padding: 9px 5px 5px; }
 .note, #summary { font-size: .9rem; color: #454545; margin-top: 6px; }
 .angle-panel { margin-top: 19px; border-top: 1px solid #aaa; padding-top: 14px; }
@@ -39,4 +40,4 @@ summary { cursor: pointer; width: fit-content; }
 details p { margin: 8px 0; max-width: 85ch; }
 a { color: #17456b; text-underline-offset: 2px; }
 :focus-visible { outline: 2px solid #245782; outline-offset: 2px; }
-@media(max-width: 650px) { main { padding: 20px 15px 28px; } .workspace { grid-template-columns: 1fr; gap: 18px; } .case-picker { margin: 14px 0; gap: 8px; } #scan { max-height: 320px; } }
+@media(max-width: 650px) { main { padding: 20px 15px 28px; } .workspace { grid-template-columns: 1fr; gap: 18px; } .case-picker { margin: 14px 0; gap: 8px; } #scan { width: min(100%, 350px); } }

@@ -2,7 +2,7 @@
 
 This directory implements five complete landmark drawings from an image, their predicted probabilities, and a calibrated interval for reader measurements. Each drawing contains P1–P5 in native image coordinates. The angle between P1→P2 and P4→P3 gives Graf α. Displaying these two segments lets a reader inspect the anatomical origin of each proposed angle. The separate shared center and calibrated endpoints need not lie on any individual proposed drawing.
 
-[Explore three synthetic scans in the interactive viewer](https://yuehpengchen.github.io/ddh-uncertainty/multireader-graf/). Select a complete drawing to see its two measurement lines, angle, and weight. The viewer uses precomputed predictions from the simulated example below.
+[Explore three public infant hip ultrasounds in the interactive viewer](https://yuehpengchen.github.io/ddh-uncertainty/multireader-graf/). Select a complete drawing to see its two measurement lines, angle, and weight. The viewer shows precomputed outputs from the frozen study model on three publicly licensed SPJ scans. The public scans have no five-reader reference measurements. The simulated example below is a separate, runnable illustration.
 
 ## Run the simulated example
 
@@ -17,8 +17,6 @@ python test_policies.py
 python heatmap_sampling.py
 python smoke_test.py
 ```
-
-To rebuild the viewer assets from the generated arrays, install Pillow and run `python export_demo_examples.py simulated.npz predictions.npz viewer_assets`. The export selects the smallest and largest simulated reader standard deviations among nine held-out scans and the remaining scan whose mean reader angle is closest to 60°. It writes grayscale PNGs and `examples.js` for the static viewer.
 
 The locator command fits six networks from scratch over 24 epochs each. Within each of the three patient-held folds, two initializations train on the fitting subset and select a checkpoint using an inner selection subset. Each fitting image receives an out-of-fold anchor. Other images receive the mean of the six networks. Omitting `--locator-dir` trains one shorter demonstration localizer instead.
 

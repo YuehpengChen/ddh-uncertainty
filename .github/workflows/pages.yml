@@ -37,8 +37,7 @@ jobs:
           cp validation/resize_pillow.mjs _site/validation/
           cp -R examples _site/examples
           cp -R research/multireader-graf/demo _site/multireader-graf
-          curl -fsSL https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE --output _site/runtime/ONNX_RUNTIME_LICENSE
-          curl -fsSL https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/ThirdPartyNotices.txt --output _site/runtime/ThirdPartyNotices.txt
+          cp cloud/licenses/ONNX_RUNTIME_LICENSE cloud/licenses/ThirdPartyNotices.txt _site/runtime/
           node cloud/verify_static_bundle.mjs _site
       - name: Install cloud browser test runner
         run: |

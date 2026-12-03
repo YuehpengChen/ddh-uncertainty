@@ -12,7 +12,7 @@
   <main>
     <header>
       <h1>Graf angle reader disagreement</h1>
-      <p>Explore five possible landmark drawings on the same image. Each example uses a synthetic image and precomputed model outputs.</p>
+      <p>Explore five model drawings on each of three real infant hip ultrasounds from the public SPJ dataset.</p>
     </header>
     <noscript>Enable JavaScript to switch examples and inspect individual drawings.</noscript>
     <div class="case-picker">
@@ -22,7 +22,7 @@
     <div class="workspace">
       <section aria-labelledby="scan-heading">
         <h2 id="scan-heading">Landmark overlay</h2>
-        <svg id="scan" viewBox="0 0 140 110" role="img" aria-label="Synthetic grayscale image with model landmarks"></svg>
+        <svg id="scan" viewBox="0 0 140 110" role="img" aria-label="Public hip ultrasound with model landmarks"></svg>
         <p class="legend"><span><i></i> Baseline (P1–P2)</span><span><i class="roof"></i> Bony roof (P4–P3)</span><span><i class="cartilage"></i> Cartilaginous roof (P4–P5)</span></p>
       </section>
       <section aria-labelledby="drawings-heading">
@@ -31,20 +31,20 @@
           <thead><tr><th scope="col">Drawing</th><th scope="col">Graf α</th><th scope="col">Weight</th></tr></thead>
           <tbody id="drawings"></tbody>
         </table>
-        <label class="all"><input type="radio" name="drawing" value="all"> Show all five drawings</label>
+        <div class="modes"><label class="all"><input type="radio" name="drawing" value="all"> All five drawings</label><label class="all"><input type="radio" name="drawing" value="none"> Original scan only</label></div>
         <p class="note">Select a drawing to trace its angle to the baseline and bony roof.</p>
       </section>
     </div>
     <section class="angle-panel" aria-labelledby="angle-heading">
       <h2 id="angle-heading">Graf α measurements</h2>
-      <svg id="angles" role="group" aria-label="Simulated reader angles, model angles, and calibrated interval on a common scale"></svg>
+      <svg id="angles" role="group" aria-label="Five model angles and the study-calibrated interval on a common scale"></svg>
       <p id="summary" aria-live="polite"></p>
     </section>
     <footer>
       <details>
         <summary>About these examples</summary>
-        <p>Five simulated readers marked each synthetic scan. The examples show the smallest and largest reader standard deviations and the mean reader angle closest to 60° among nine held-out synthetic scans. The same angle scale is used for all three.</p>
-        <p>Each model drawing contains all five landmarks. Graf α is the angle between P1→P2 and P4→P3. Drawing weights describe the model’s five alternatives. The interval has a separately estimated center and calibrated limits, so its endpoints can extend beyond the five candidate angles.</p>
+        <p>The three original scans were released by the NHBS-Net authors (<a href="https://doi.org/10.1109/TMI.2021.3087857">Liu et al.</a>) in the <a href="https://github.com/hidden-ops/NHBS-Net_SPJ_dataset/tree/de5fb68c9094c668205fde3ce1225d337c3e3200">SPJ dataset</a> under the <a href="cases/LICENSE-SPJ.txt">Apache 2.0 license</a>. The source files, in order, are standard_0.png, standard_2.png, and standard_3.png. The source provides scan-plane quality labels; independent reader angles are unavailable for these examples.</p>
+        <p>The study model ran on each scan once in advance. The scans were resized proportionally and padded for inference, and the overlays are shown in the original image coordinates. Each drawing contains all five landmarks. Graf α is the angle between P1→P2 and P4→P3. Drawing weights describe the model’s five alternatives. The interval uses the study calibration and a separate center (the dot on the interval line). Its coverage on these three public scans has not been measured.</p>
       </details>
       <a href="https://github.com/YuehpengChen/ddh-uncertainty/tree/fa18ba48756d2c7d62def4ccd6b4aba0cdb247e2/research/multireader-graf">Study code and reproduction instructions</a>
     </footer>
