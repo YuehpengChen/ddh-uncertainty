@@ -4,6 +4,8 @@ A browser-only research demonstration accompanying **Propagating Landmark Covari
 
 Website: https://yuehpengchen.github.io/ddh-uncertainty/
 
+The five-reader study has a separate [interactive Graf angle example viewer](https://yuehpengchen.github.io/ddh-uncertainty/multireader-graf/) and [study implementation](research/multireader-graf/).
+
 Research materials: [configuration](research/config.yaml), [model SHA-256 identifiers](research/model_manifest.json), [technical note](research/docs/technical_note.pdf), [full aggregate results](research/docs/extended_experiments.md), and [executable analysis/tests](research/code/README.md). Start with the [research README](research/README.md).
 
 Authors: Yueh-Peng Chen, Po-Sen Hsu, Tzuo-Yau Fan, Kuo-Cheng Liu, Hsuan-Kai Kao, and Shih-Lin Wu.

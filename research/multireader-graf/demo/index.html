@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graf angle reader disagreement · Interactive examples</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="examples.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Graf angle reader disagreement</h1>
+      <p>Explore five possible landmark drawings on the same image. Each example uses a synthetic image and precomputed model outputs.</p>
+    </header>
+    <noscript>Enable JavaScript to switch examples and inspect individual drawings.</noscript>
+    <div class="case-picker">
+      <label for="example">Example scan</label>
+      <select id="example"></select>
+    </div>
+    <div class="workspace">
+      <section aria-labelledby="scan-heading">
+        <h2 id="scan-heading">Landmark overlay</h2>
+        <svg id="scan" viewBox="0 0 140 110" role="img" aria-label="Synthetic grayscale image with model landmarks"></svg>
+        <p class="legend"><span><i></i> Baseline (P1–P2)</span><span><i class="roof"></i> Bony roof (P4–P3)</span><span><i class="cartilage"></i> Cartilaginous roof (P4–P5)</span></p>
+      </section>
+      <section aria-labelledby="drawings-heading">
+        <h2 id="drawings-heading">Model drawings</h2>
+        <table>
+          <thead><tr><th scope="col">Drawing</th><th scope="col">Graf α</th><th scope="col">Weight</th></tr></thead>
+          <tbody id="drawings"></tbody>
+        </table>
+        <label class="all"><input type="radio" name="drawing" value="all"> Show all five drawings</label>
+        <p class="note">Select a drawing to trace its angle to the baseline and bony roof.</p>
+      </section>
+    </div>
+    <section class="angle-panel" aria-labelledby="angle-heading">
+      <h2 id="angle-heading">Graf α measurements</h2>
+      <svg id="angles" role="group" aria-label="Simulated reader angles, model angles, and calibrated interval on a common scale"></svg>
+      <p id="summary" aria-live="polite"></p>
+    </section>
+    <footer>
+      <details>
+        <summary>About these examples</summary>
+        <p>Five simulated readers marked each synthetic scan. The examples show the smallest and largest reader standard deviations and the mean reader angle closest to 60° among nine held-out synthetic scans. The same angle scale is used for all three.</p>
+        <p>Each model drawing contains all five landmarks. Graf α is the angle between P1→P2 and P4→P3. Drawing weights describe the model’s five alternatives. The interval has a separately estimated center and calibrated limits, so its endpoints can extend beyond the five candidate angles.</p>
+      </details>
+      <a href="https://github.com/YuehpengChen/ddh-uncertainty/tree/fa18ba48756d2c7d62def4ccd6b4aba0cdb247e2/research/multireader-graf">Study code and reproduction instructions</a>
+    </footer>
+  </main>
+</body>
+</html>
